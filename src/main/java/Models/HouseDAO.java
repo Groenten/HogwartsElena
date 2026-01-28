@@ -34,6 +34,7 @@ public class HouseDAO {
         ResultSet rs = st.executeQuery(sql);
         while (rs.next()){
             list.add(new House((rs.getInt("id")),rs.getString("name"),rs.getString("founder")));
+
         }
         rs.close();
         return list;

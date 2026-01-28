@@ -5,6 +5,7 @@ import Models.Wizard;
 import Models.WizardDAO;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 
 public class WizardController {
@@ -30,7 +31,7 @@ public class WizardController {
     }
 
 
-    //listar magos
+    //listar magos pero en la consola, para cotillear
 
     public void listWizard() {
         try {
@@ -47,6 +48,11 @@ public class WizardController {
         } catch (SQLException e) {
             System.out.println("ERROR AL LISTAS LOS MAGOS " + e.getMessage());
         }
+    }
+    //listar magos en swing:
+    public List<Wizard> listWizardSwing() throws SQLException {
+        List<Wizard> wizards = wizardDAO.getAll();
+        return wizards;
     }
 
 
