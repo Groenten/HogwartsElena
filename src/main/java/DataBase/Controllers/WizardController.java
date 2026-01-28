@@ -49,6 +49,7 @@ public class WizardController {
             System.out.println("ERROR AL LISTAS LOS MAGOS " + e.getMessage());
         }
     }
+
     //listar magos en swing:
     public List<Wizard> listWizardSwing() throws SQLException {
         List<Wizard> wizards = wizardDAO.getAll();
@@ -69,6 +70,19 @@ public class WizardController {
             System.out.println("Erro al actuaclizar mago  " + e.getMessage());
         }
     }
+    // metodo update en swing
+    public void updateWizard(int id, String name, int age) {
+        try {
+
+            Wizard wizard = new Wizard(name, age);
+            wizard.setId(id);
+            wizardDAO.updateForSwing(wizard);
+            System.out.println("Mago actualizado con éxito");
+
+        } catch (SQLException e) {
+            System.out.println("Erro al actuaclizar mago  " + e.getMessage());
+        }
+    }
 
     //método borrar magos
     public void deleteWizard(int id) {
@@ -81,7 +95,16 @@ public class WizardController {
         }
     }
 
+    public void addWizard(String name, int age) {
+        try {
+            wizardDAO.createConSwing(new Wizard(name, age));
+            System.out.println(" Mago agregado ");
+        } catch (SQLException e) {
+            System.out.println("Erro al añadir el mago");
+        }
+
+
+    }
+
 }
-
-
 

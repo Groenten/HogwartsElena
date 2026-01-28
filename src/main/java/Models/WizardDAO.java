@@ -68,4 +68,30 @@ public class WizardDAO {
         ps.executeUpdate();
         ps.close();
     }
+
+    public void updateForSwing(Wizard wizard) throws SQLException {
+        String sql = "UPDATE wizard SET name=?, age=? WHERE id=?";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, wizard.getName());
+        ps.setInt(2, wizard.getAge());
+        ps.setInt(3, wizard.getId());
+
+        ps.executeUpdate();
+        ps.close();
+    }
+
+
+
+
+    // create2 para que swing lo coja
+
+    public void createConSwing(Wizard wizard) throws SQLException {
+        String sql = "INSERT INTO wizard (name, age) VALUES (?,?)";
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ps.setString(1, wizard.getName());
+        ps.setInt(2, wizard.getAge());
+        ps.executeUpdate();
+        ps.close();
+    }
+
 }
